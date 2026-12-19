@@ -10,116 +10,95 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Login / Loading Screen -->
+  <!-- Login / Splash Screen -->
   <section id="loginScreen" class="login-screen" aria-label="TJ890 Login">
     <div class="login-overlay"></div>
     <div class="login-card">
-      <img src="assets/logo.png" alt="TJ890 Logo" class="login-logo" />
+      <div class="logo-ring">
+        <img src="assets/logo.png" alt="TJ890 Logo" class="login-logo" />
+      </div>
       <h1 class="brand-title">TJ890</h1>
       <p class="loading-text" id="loadingText">Loading...</p>
       <div class="spinner" id="loadingSpinner"></div>
 
       <form id="loginForm" class="login-form hidden">
-        <input type="text" id="usernameInput" placeholder="ইউজারনেম / মোবাইল নম্বর" required />
+        <input type="text" id="usernameInput" placeholder="ইউজারনেম বা মোবাইল নম্বর" required />
         <input type="password" id="passwordInput" placeholder="পাসওয়ার্ড" required />
-        <button type="submit" class="btn-primary">লগিন করুন</button>
+        <button type="submit" class="btn-gold">প্রবেশ করুন</button>
       </form>
     </div>
   </section>
 
   <!-- Main App Shell -->
   <div id="appShell" class="app-shell hidden">
-    <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand-left">
         <img src="assets/logo.png" alt="TJ890" class="mini-logo" />
-        <span class="brand-name">TJ890</span>
+        <div class="brand-stack">
+          <span class="brand-name">TJ890</span>
+          <small id="userBadge">Guest</small>
+        </div>
       </div>
       <div class="top-actions">
-        <div class="wallet-box">
-          <span class="wallet-symbol">৳</span>
+        <div class="wallet-pill">
+          <span>৳</span>
           <strong id="balanceValue">1,000.00</strong>
         </div>
-        <button type="button" class="deposit-btn" id="depositBtn">+ Deposit</button>
+        <button type="button" id="depositBtn" class="btn-pill">+ Deposit</button>
       </div>
     </header>
 
-    <!-- Notice Ticker -->
     <div class="ticker-bar">
       <div class="ticker-text">
-        ★ TJ890-এ স্বাগতম! দৈনিক বোনাস ও বিশেষ অফার পেতে এখনই যোগ দিন ★
+        ✦ TJ890 Lounge — যেকোনো গেমে ক্লিক করে ভেতরের গেম রুমে প্রবেশ করুন ✦ দৈনিক বোনাস ও লাইভ জ্যাকপট আপডেট ✦
       </div>
     </div>
 
     <main class="content">
-      <!-- Status / Welcome Notice -->
-      <div class="status-strip" id="statusMessage">অ্যাপ প্রস্তুত আছে।</div>
+      <div class="toast-bar" id="statusMessage">অ্যাপ প্রস্তুত আছে।</div>
 
-      <!-- Hero Banner -->
-      <section class="hero-banner">
-        <div class="hero-badge">TJ890 EXCLUSIVE</div>
+      <!-- Hero Showcase -->
+      <section class="hero-card">
+        <div class="hero-tag">TJ890 VIP CLUB</div>
         <h2>WELCOME BONUS</h2>
-        <div class="hero-percent">200%</div>
-        <div class="hero-sub">৳ 20,000 FREE BONUS</div>
+        <div class="hero-big">200%</div>
+        <p>৳ 20,000 পর্যন্ত ডেমো রিওয়ার্ড প্যাক</p>
       </section>
 
-      <!-- Category Scroll Bar -->
-      <section class="category-bar" id="categoryBar">
-        <button type="button" class="cat-item active" data-cat="all">
-          <span class="cat-icon">🔥</span>
-          <span>ALL</span>
-        </button>
-        <button type="button" class="cat-item" data-cat="slots">
-          <span class="cat-icon">🎰</span>
-          <span>SLOTS</span>
-        </button>
-        <button type="button" class="cat-item" data-cat="crash">
-          <span class="cat-icon">🚀</span>
-          <span>CRASH</span>
-        </button>
-        <button type="button" class="cat-item" data-cat="live">
-          <span class="cat-icon">🎲</span>
-          <span>LIVE</span>
-        </button>
-        <button type="button" class="cat-item" data-cat="sports">
-          <span class="cat-icon">🏏</span>
-          <span>SPORTS</span>
-        </button>
-        <button type="button" class="cat-item" data-cat="fishing">
-          <span class="cat-icon">🦈</span>
-          <span>FISHING</span>
-        </button>
+      <!-- Categories -->
+      <section class="category-row" id="categoryBar">
+        <button type="button" class="cat-btn active" data-cat="all">সব</button>
+        <button type="button" class="cat-btn" data-cat="crash">Crash</button>
+        <button type="button" class="cat-btn" data-cat="slots">Slots</button>
+        <button type="button" class="cat-btn" data-cat="live">Live</button>
+        <button type="button" class="cat-btn" data-cat="sports">Sports</button>
+        <button type="button" class="cat-btn" data-cat="fishing">Fishing</button>
       </section>
 
-      <!-- Mega Jackpot Strip -->
-      <section class="jackpot-box">
-        <div class="jackpot-label">
-          <strong>TJ890</strong>
-          <span>MEGA JACKPOT</span>
+      <!-- Jackpot Counter -->
+      <section class="jackpot-strip">
+        <div>
+          <span class="jp-title">MEGA JACKPOT</span>
+          <small>TJ890 POOL</small>
         </div>
-        <div class="jackpot-amount" id="jackpotAmount">৳ 48,291,530.00</div>
+        <strong id="jackpotAmount">৳ 48,291,530.00</strong>
       </section>
 
-      <!-- Section Heading -->
-      <div class="section-head">
-        <h3>🔥 জনপ্রিয় গেমস</h3>
+      <!-- Games -->
+      <div class="section-header">
+        <h3>জনপ্রিয় গেমস</h3>
         <span id="gameCount">6 টি</span>
       </div>
-
-      <!-- 2-Column Game Grid -->
       <section id="gameGrid" class="game-grid"></section>
+
+      <!-- Recent Activity -->
+      <section class="history-card">
+        <h4>সাম্প্রতিক রাউন্ড হিস্ট্রি</h4>
+        <ul id="historyList" class="history-list">
+          <li>এখনও কোনো রাউন্ড খেলা হয়নি।</li>
+        </ul>
+      </section>
     </main>
 
-    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" data-tab="home">হোম</button>
-      <button type="button" class="nav-btn" data-tab="sports">স্পোর্টস</button>
-      <button type="button" class="nav-btn" data-tab="live">লাইভ</button>
-      <button type="button" class="nav-btn" data-tab="promo">প্রমোশন</button>
-      <button type="button" class="nav-btn" data-tab="profile">প্রোফাইল</button>
-    </nav>
-  </div>
-
-  <script src="game.js"></script>
-</body>
-</html>
+      <button type="button" class="nav-btn active" data-
