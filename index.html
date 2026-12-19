@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>TJ890 — গেম হাব</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #0b1120;
+      color: #f8fafc;
+      padding-bottom: 70px;
+    }
+    /* টপ বার */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: #10b981; letter-spacing: 0.5px; }
+    .points-badge {
+      background: #1e293b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #facc15;
+    }
+    /* ব্যানার */
+    .banner {
+      margin: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      border: 1px solid #10b98144;
+    }
+    .banner h2 { margin: 0 0 4px; font-size: 16px; color: #fff; }
+    .banner p { margin: 0; font-size: 12px; color: #cbd5e1; }
+    /* মেইন লেআউট: সাইডবার + গ্রিড */
+    .hub-layout {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      padding: 0 12px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cat-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: #10b98122;
+      color: #10b981;
+      border-color: #10b981;
+    }
+    .cat-btn span { display: block; font-size: 18px; margin-bottom: 4px; }
+    /* গেম গ্রিড */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-content: start;
+    }
+    .game-card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      text-decoration: none;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .game-card:active { transform: scale(0.97); }
+    .game-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .game-title { font-size: 13px; font-weight: 700; }
+    .game-tag {
+      font-size: 10px;
+      color: #10b981;
+      background: #10b9811a;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    /* বটম নেভিগেশন বার */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 20;
+    }
+    .nav-item {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 11px;
+      text-align: center;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #10b981; font-weight: 700; }
+    .nav-item span { display: block; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">TJ890</div>
+    <div class="points-badge">ট্যাপ বেস্ট: <span id="bestVal">0</span></div>
+  </header>
+
+  <section class="banner">
+    <h2>ভার্চুয়াল গেম হাব</h2>
+    <p>কোনো রিয়েল-মানি ছাড়া খেলুন ও নতুন মিনি-গেমে পয়েন্ট বাড়ান।</p>
+  </section>
+
+  <main class="hub-layout">
+    <aside class="sidebar">
+      <button class="cat-btn active" onclick="filterGames('all', this)"><span>🔥</span>সব</button>
+      <button class="cat-btn" onclick="filterGames('tap', this)"><span>⚡</span>ট্যাপ</button>
+      <button class="cat-btn" onclick="filterGames('arcade', this)"><span>🎮</span>আর্কেড</button>
+    </aside>
+
+    <section class="grid" id="gameGrid">
+      <a class="game-card" data-cat="tap" href="./games/tap-speed/index.html">
+        <div class="game-icon">⚡</div>
+        <div class="game-title">স্পিড ট্যাপ</div>
+        <div class="game-tag">১০ সেকেন্ড</div>
+      </a>
+
+      <a class="game-card" data-cat="arcade" href="#" onclick="alert('শীঘ্রই আসছে!')">
+        <div class="game-icon">🎰</div>
+        <div class="game-title">ইমোজি স্পিন</div>
+        <div class="game-tag">আসছে</div>
+      </a>
+
+      <a class="game-card" data-cat="arcade" href="#" onclick="alert('শীঘ্রই আসছে!')">
+        <div class="game-icon">🃏</div>
+        <div class="game-title">মেমরি ম্যাচ</div>
+        <div class="game-tag">আসছে</div>
+      </a>
+
+      <a class="game-card" data-cat="tap" href="#" onclick="alert('নতুন গেম যোগ করুন!')">
+        <div class="game-icon">➕</div>
+        <div class="game-title">নতুন গেম</div>
+        <div class="game-tag">কাস্টম</div>
+      </a>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="nav-item active" href="./index.html"><span>🏠</span>হোম</a>
+    <button class="nav-item" onclick="shareApp()"><span>🔗</span>শেয়ার</button>
+    <button class="nav-item" onclick="resetScores()"><span>🔄</span>রিসেট</button>
+  </nav>
+
+  <script>
+    const best = localStorage.getItem("tj890_tap_best") || "0";
+    document.getElementById("bestVal").textContent = best;
+
+    function filterGames(cat, btn) {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".game-card").forEach(card => {
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
+      });
+    }
+
+    function shareApp() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: "TJ890 গেম হাব", url });
+      } else {
+        navigator.clipboard.writeText(url);
+        alert("লিংক কপি হয়েছে: " + url);
+      }
+    }
+
+    function resetScores() {
+      if (confirm("সব গেমের লোকাল স্কোর রিসেট করবেন?")) {
+        localStorage.removeItem("tj890_tap_best");
+        document.getElementById("bestVal").textContent = "0";
+      }
+    }
+  </script>
+</body>
+</html>
