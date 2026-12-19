@@ -1,248 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aviator Crash Casino</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      background-color: #f0f0f0;
-      margin: 0;
-      padding: 0;
-    }
-    #game-container {
-      margin-top: 50px;
-    }
-    canvas {
-      border: 2px solid #000;
-      display: block;
-      margin: 0 auto;
-    }
-    #score {
-      margin-top: 20px;
-      font-weight: bold;
-      font-size: 24px;
-      color: #333;
-    }
-    #balance {
-      margin-top: 20px;
-      font-weight: bold;
-      font-size: 24px;
-      color: #333;
-    }
-    #controls {
-      margin-top: 20px;
-    }
-    #history {
-      margin-top: 20px;
-      font-size: 16px;
-    }
-    #multiplier {
-      font-size: 18px;
-      margin-top: 10px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TJ890.COM</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>Aviator Crash Casino</h1>
-  <div id="game-container">
-    <canvas id="gameCanvas" width="800" height="400"></canvas>
-    <div>
-      <label for="betAmount">Enter Bet Amount:</label>
-      <input type="number" id="betAmount" min="1" step="1">
-    </div>
-    <div id="balance">Balance: $10.00</div>
-    <div id="score">Cash Out Amount: $0.00</div>
-    <div id="controls">
-      <button id="placeBetButton" onclick="startNewRound()">Place Bet</button>
-      <button id="cashoutButton" onclick="cashOut()" disabled>Cash Out</button>
-    </div>
-    <div id="history"></div>
-    <div id="multiplier"></div>
+  <!-- ১. স্প্ল্যাশ / লোডিং স্ক্রিন -->
+  <div id="splash-screen" class="splash">
+    <img src="logo.png" alt="TJ890 Logo" class="splash-logo" />
+    <div class="splash-brand">TJ890.COM</div>
+    <div class="spinner"></div>
+    <div class="loading-text">Loading...</div>
   </div>
-  <script>
-    let balance = 10.00;
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    let cashOutAmount = 0;
-    let betAmount = 0;
-    let isPlaying = false;
-    let animationFrameId;
-    let crashMultiplier = 1;
-    let roundMultiplierHistory = [];
-    let multiplierIncrement = 0.01;
-    let animationSpeed = 10;
-    let targetMultiplier = 1.00;
-    let hashGenerated = false;
-    let hashResult;
 
-    function startNewRound() {
-      if (!isPlaying) {
-        betAmount = parseInt(document.getElementById('betAmount').value);
-        if (betAmount > 0 && betAmount <= balance) {
-          balance -= betAmount;
-          document.getElementById('balance').innerText = `Balance: $${balance.toFixed(2)}`;
-          isPlaying = true;
-          document.getElementById('betAmount').disabled = true;
-          document.getElementById('placeBetButton').disabled = true;
-          document.getElementById('cashoutButton').disabled = false;
-          animate();
-        } else {
-          alert("Invalid bet amount or insufficient balance.");
-        }
-      } else {
-        alert("Finish the current round before placing a new bet.");
-      }
-    }
+  <!-- ২. লগিন / রেজিস্টার স্ক্রিন (কোনো কোড/OTP নেই) -->
+  <div id="auth-screen" class="auth-wrap hidden">
+    <div class="auth-card">
+      <img src="logo.png" alt="TJ890" class="auth-logo" />
+      <h1>TJ890.COM</h1>
+      <p class="auth-sub">শুধু মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
 
-    function cashOut() {
-      if (isPlaying) {
-        isPlaying = false;
-        document.getElementById('betAmount').disabled = false;
-        document.getElementById('placeBetButton').disabled = false;
-        document.getElementById('cashoutButton').disabled = true;
-        balance += cashOutAmount;
-        roundMultiplierHistory.push(targetMultiplier.toFixed(2));
-        updateMultiplierHistory();
-        document.getElementById('balance').innerText = `Balance: $${balance.toFixed(2)}`;
-        alert(`Congratulations! You cashed out $${cashOutAmount.toFixed(2)}`);
-        cashOutAmount = 0;
-        betAmount = 0;
-        targetMultiplier = 1.00; // Reiniciar el multiplicador objetivo
-        hashGenerated = false; // Reiniciar el estado del hash generado
-        resetMultiplier(); // Reiniciar el multiplicador animado
-      }
-    }
+      <div class="auth-tabs">
+        <button id="tab-login" class="active" type="button">লগিন</button>
+        <button id="tab-register" type="button">নিবন্ধন</button>
+      </div>
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawGraph();
-      cashOutAmount = betAmount * crashMultiplier;
-      document.getElementById('score').innerText = `Cash Out Amount: $${cashOutAmount.toFixed(2)}`;
-      
-      // Verificar si el multiplicador animado alcanza el multiplicador objetivo generado
-      if (crashMultiplier >= targetMultiplier && hashGenerated) {
-        gameOver();
-      } else if (crashMultiplier <= 0) {
-        gameOver();
-      } else {
-        animationFrameId = requestAnimationFrame(animate);
-      }
-    }
+      <form id="auth-form">
+        <label>মোবাইল নম্বর</label>
+        <input id="phone" type="tel" placeholder="017xxxxxxxx" required />
 
-    function drawGraph() {
-      ctx.strokeStyle = 'blue';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, canvas.height);
-      for (let i = 0; i < canvas.width; i++) {
-        let y = Math.sin(i / 20) * 50 + 200;
-        ctx.lineTo(i, y);
-      }
-      ctx.stroke();
+        <label>পাসওয়ার্ড</label>
+        <input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর" required />
 
-      ctx.strokeStyle = 'red';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      let multiplierY = canvas.height - (canvas.height * crashMultiplier / 10);
-      ctx.moveTo(0, multiplierY);
-      ctx.lineTo(canvas.width, multiplierY);
-      ctx.stroke();
+        <button id="submit-btn" class="primary-btn" type="submit">লগিন করুন</button>
+      </form>
 
-      ctx.font = "18px Arial";
-      ctx.fillStyle = "black";
-      ctx.fillText(`Multiplier: ${crashMultiplier.toFixed(2)}x`, canvas.width - 150, 30);
+      <button id="forgot-btn" class="link-btn" type="button">Forget Password?</button>
+      <p id="auth-msg" class="msg"></p>
+    </div>
+  </div>
 
-      // Mostrar el resultado del hash generado
-      if (!hashGenerated) {
-        generateRandomHash();
-      } else {
-        document.getElementById('multiplier').innerHTML = `Target Multiplier: ${targetMultiplier.toFixed(2)}x - Hash: ${hashResult}`;
-      }
-      
-      // Incrementar el multiplicador animado
-      if (Math.random() < 0.09) {
-        if (crashMultiplier > 10.00) {
-          crashMultiplier += 0.1;
-        } else if (crashMultiplier > 6.00) {
-          crashMultiplier += 0.02;
-        } else if (crashMultiplier > 2.00) {
-          crashMultiplier += 0.015;
-        } else {
-          crashMultiplier += multiplierIncrement;
-        }
-      }
-    }
+  <!-- ৩. মূল অ্যাপ (লগিনের পর) -->
+  <div id="main-app" class="app hidden">
+    <!-- হোম ট্যাব (HBAJEE-এর জায়গায় TJ890) -->
+    <section id="view-home" class="view active">
+      <header class="topbar">
+        <div class="brand-left">
+          <img src="logo.png" alt="TJ890" class="mini-logo" />
+          <span class="brand-title">TJ890</span>
+        </div>
+        <div class="top-actions">
+          <button id="top-register" class="btn-gold" type="button">নিবন্ধন</button>
+          <button id="top-login" class="btn-purple" type="button">লগিন</button>
+        </div>
+      </header>
 
-    function gameOver() {
-      alert(`Game Over! You lost your bet of $${betAmount}`);
-      document.getElementById('betAmount').disabled = false;
-      document.getElementById('placeBetButton').disabled = false;
-      document.getElementById('cashoutButton').disabled = true;
-      betAmount = 0;
-      roundMultiplierHistory = [];
-      updateMultiplierHistory();
-      cashOutAmount = 0;
-      targetMultiplier = 1.00; // Reiniciar el multiplicador objetivo
-      hashGenerated = false; // Reiniciar el estado del hash generado
-      resetMultiplier(); // Reiniciar el multiplicador animado
-      setTimeout(startNewRound, 5000); // Esperar 5 segundos antes de iniciar una nueva ronda
-    }
+      <div class="ticker">📢 বিশেষ বোনাস অফার ও আপডেট — TJ890.COM</div>
 
-    function resetMultiplier() {
-      crashMultiplier = 1.00; // Reiniciar el multiplicador animado
-      isPlaying = false; // Marcar como juego no iniciado
-      document.getElementById('betAmount').disabled = false; // Habilitar entrada de apuestas
-      document.getElementById('placeBetButton').disabled = false; // Habilitar botón de apostar
-      document.getElementById('cashoutButton').disabled = true; // Deshabilitar botón de cashout
-    }
+      <div class="banner">
+        <div class="banner-badge">TJ890 CLUB</div>
+        <h2>নতুন সদস্যদের জন্য ডেমো বোনাস</h2>
+        <p>প্রথম: ১২৮% • দ্বিতীয়: ৬৮% • তৃতীয়: ৩৮%</p>
+      </div>
 
-    function updateMultiplierHistory() {
-      document.getElementById('history').innerHTML = `Last Round Multiplier: ${roundMultiplierHistory[roundMultiplierHistory.length - 1]}`;
-    }
+      <div class="quick-row">
+        <button class="q-item" data-jump="account">❤️<span>আমার প্রিয়</span></button>
+        <button class="q-item" data-jump="account">🎧<span>পরিষেবা</span></button>
+        <button class="q-item" data-jump="account">💰<span>ক্যাশব্যাক</span></button>
+        <button class="q-item" data-jump="account">🏧<span>উত্তোলন</span></button>
+        <button class="q-item" data-jump="account">👛<span>ডিপোজিট</span></button>
+      </div>
 
-    function generateRandomHash() {
-      var multiplier = generateWeightedMultiplier();
-      var multiplierString = multiplier.toFixed(2);
-      var hash = generateSHA512Hash(multiplierString);
-      hashResult = hash;
-      targetMultiplier = multiplier;
-      hashGenerated = true;
-    }
+      <div class="lobby-grid">
+        <aside class="side-cats">
+          <button class="cat active" data-cat="popular">🔥 জনপ্রিয়</button>
+          <button class="cat" data-cat="slots">🎰 স্লটস</button>
+          <button class="cat" data-cat="fish">🐟 মাছ ধরা</button>
+          <button class="cat" data-cat="live">🃏 লাইভ</button>
+        </aside>
 
-    function generateWeightedMultiplier() {
-      var random = Math.random();
-      var ranges = [
-        { min: 0, max: 0.75, multiplier: generateRandomInRange(1, 1.99) },
-        { min: 0.78, max: 0.91, multiplier: generateRandomInRange(2, 4) },
-        { min: 0.91, max: 0.98, multiplier: generateRandomInRange(4.01, 8) },
-        { min: 0.98, max: 0.99, multiplier: generateRandomInRange(8.01, 15) },
-        { min: 0.995, max: 1, multiplier: generateRandomInRange(15.01, 30) },
-        { min: 0.9999, max: 1, multiplier: generateRandomInRange(30.01, 100) },
-        { min: 0.99995, max: 1, multiplier: generateRandomInRange(100, 300) }
-      ];
-      for (var i = 0; i < ranges.length; i++) {
-        if (random >= ranges[i].min && random <= ranges[i].max) {
-          return ranges[i].multiplier;
-        }
-      }
-      return 1.00;
-    }
+        <main class="games-area">
+          <h3 id="cat-heading">🔥 জনপ্রিয়</h3>
+          <div id="games-list" class="games-grid"></div>
+        </main>
+      </div>
+    </section>
 
-    function generateRandomInRange(min, max) {
-      return Math.random() * (max - min) + min;
-    }
+    <!-- প্রমোশন ট্যাব -->
+    <section id="view-promo" class="view">
+      <header class="topbar"><span>TJ890 প্রমোশন</span></header>
+      <div class="promo-card">
+        <h3>স্বাগতম অফার</h3>
+        <p>আপনার নম্বর দিয়ে লগিন করা আছে। ডেমো অফারগুলো এখানে দেখা যাবে।</p>
+      </div>
+    </section>
 
-    function generateSHA512Hash(input) {
-      var hash = '';
-      for (var i = 0; i < input.length; i++) {
-        hash += input.charCodeAt(i) % 16;
-      }
-      return hash;
-    }
-  </script>
+    <!-- পুরস্কার ট্যাব -->
+    <section id="view-reward" class="view">
+      <header class="topbar"><span>TJ890 পুরস্কার</span></header>
+      <div class="promo-card">
+        <h3>VIP লেভেল বেনিফিট</h3>
+        <p>বর্তমান লেভেল: VIP5 (ডেমো)</p>
+      </div>
+    </section>
+
+    <!-- আমার অ্যাকাউন্ট ট্যাব -->
+    <section id="view-account" class="view">
+      <header class="topbar">
+        <span>আমার অ্যাকাউন্ট</span>
+        <button id="logout-btn" class="btn-small" type="button">লগআউট</button>
+      </header>
+
+      <div class="profile-card">
+        <div class="profile-top">
+          <img src="logo.png" alt="Avatar" class="avatar" />
+          <div>
+            <div class="vip-pill">VIP5</div>
+            <div id="acc-phone" class="acc-id">01700000000</div>
+            <div class="acc-nick">ডাকনাম: TJ890 USER</div>
+          </div>
+        </div>
+        <div class="balance-row">
+          <div>
+            <small>ব্যালেন্স (ডেমো)</small>
+            <div id="acc-balance" class="balance">৳ 0.26</div>
+          </div>
+          <div class="acc-btns">
+            <button type="button" class="gold-pill" onclick="demoAction('জমা দিন')">জমা দিন</button>
+            <button type="button" class="gold-pill" onclick="demoAction('উত্তোলন')">উত্তোলন</button>
+            <button type="button" class="gold-pill" onclick="demoAction('আমার কার্ড')">আমার কার্ড</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="member-grid">
+        <div class="m-tile" onclick="demoAction('আমার পুরস্কার')">🏆<span>আমার পুরস্কার</span></div>
+        <div class="m-tile" onclick="demoAction('বাজির ইতিহাস')">🕒<span>বাজির ইতিহাস</span></div>
+        <div class="m-tile" onclick="demoAction('লাভ এবং লস')">📊<span>লাভ এবং লস</span></div>
+        <div class="m-tile" onclick="demoAction('জমা রেকর্ড')">📥<span>জমা রেকর্ড</span></div>
+        <div class="m-tile" onclick="demoAction('উত্তোলন রেকর্ড')">📤<span>উত্তোলন রেকর্ড</span></div>
+        <div class="m-tile" onclick="demoAction('লেনদেনের ইতিহাস')">🧾<span>লেনদেনের ইতিহাস</span></div>
+        <div class="m-tile" onclick="demoAction('সুরক্ষা কেন্দ্র')">🛡️<span>সুরক্ষা কেন্দ্র</span></div>
+        <div class="m-tile" onclick="demoAction('বন্ধুদের আমন্ত্রণ')">👥<span>আমন্ত্রণ</span></div>
+        <div class="m-tile" onclick="demoAction('কাস্টমার সার্ভিস')">📞<span>সার্ভিস</span></div>
+        <div class="m-tile" onclick="demoAction('সাহায্য কেন্দ্র')">❓<span>সাহায্য কেন্দ্র</span></div>
+      </div>
+    </section>
+
+    <!-- বটম নেভিগেশন -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="home">🏠<span>হোম</span></button>
+      <button class="nav-btn" data-view="promo">🎁<span>প্রমোশন</span></button>
+      <button class="nav-btn share-btn" id="share-btn" type="button">🔗<span>শেয়ার</span></button>
+      <button class="nav-btn" data-view="reward">🏆<span>পুরস্কার</span></button>
+      <button class="nav-btn" data-view="account">👤<span>সদস্য</span></button>
+    </nav>
+  </div>
+
+  <!-- Forget Password মডাল -->
+  <div id="reset-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>পাসওয়ার্ড পরিবর্তন করুন</h3>
+      <input id="reset-phone" type="tel" placeholder="নিবন্ধিত মোবাইল নম্বর" />
+      <input id="reset-pass" type="password" placeholder="নতুন পাসওয়ার্ড" />
+      <div class="modal-actions">
+        <button id="reset-save" class="primary-btn" type="button">সেভ করুন</button>
+        <button id="reset-close" class="secondary-btn" type="button">বাতিল</button>
+      </div>
+      <p id="reset-msg" class="msg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
-
