@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.app {
+  width: min(92vw, 380px);
+  padding: 28px;
+  border-radius: 20px;
+  background: #1e293b;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.app-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-top: -6px;
+  font-size: 0.9rem;
+}
+
+.score-box {
+  margin: 24px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #0f172a;
+}
+
+.score-box span {
+  display: block;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.score-box strong {
+  font-size: 2.6rem;
+  color: #34d399;
+}
+
+.tap-btn {
+  width: 100%;
+  padding: 16px;
+const
