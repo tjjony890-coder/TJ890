@@ -8,7 +8,14 @@
   <title>TJ890 — গেম হাব</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+    <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+body {
       margin: 0;
       background: #0b1120;
       color: #f8fafc;
