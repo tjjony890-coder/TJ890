@@ -1,12 +1,12 @@
 {
   "name": "TJ890",
   "short_name": "TJ890",
-  "description": "TJ890 Mobile Web Application",
+  "description": "TJ890 Mobile Web App",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#071413",
-  "theme_color": "#071413",
+  "background_color": "#061211",
+  "theme_color": "#061211",
   "icons": [
     {
       "src": "assets/logo.png",
