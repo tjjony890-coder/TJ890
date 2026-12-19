@@ -1,24 +1,42 @@
-function addCustomGame({ title, category, url }) {
-  const cleanTitle = title.trim();
-  const isValidUrl = /^https:\/\//i.test(url.trim());
+const STORAGE_KEYS = {
+  points: "hub_points_v1",
+  customGames: "hub_custom_games_v1",
+};
 
-  if (!cleanTitle || !isValidUrl) {
-    return { ok: false, error: "সঠিক নাম ও HTTPS লিংক দিন" };
+const DEFAULT_GAMES = [
+  { id: "speed-tap", title: "স্পিড ট্যাপ", category: "tap", badge: "১০ সেকেন্ড", status: "ready", type: "internal" },
+  { id: "emoji-spin", title: "ইমোজি স্পিন", category: "arcade", badge: "আসছে", status: "coming_soon", type: "internal" },
+  { id: "memory-match", title: "মেমরি ম্যাচ", category: "arcade", badge: "আসছে", status: "coming_soon", type: "internal" },
+];
+
+function getAllGames() {
+  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customGames) || "[]");
+  return [...DEFAULT_GAMES, ...custom];
+}
+
+function addCustomGame(title, category, url) {
+  const cleanTitle = (title || "").trim();
+  const cleanUrl = (url || "").trim();
+  if (!cleanTitle || !/^https:\/\//i.test(cleanUrl)) {
+    return { ok: false, message: "নাম ও বৈধ HTTPS লিংক দিন" };
   }
 
-  const newGame = {
-    id: `custom-${Date.now()}`,
+  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customGames) || "[]");
+  const item = {
+    id: "custom-" + Date.now(),
     title: cleanTitle,
     category: category === "tap" ? "tap" : "arcade",
     badge: "কাস্টম",
     status: "ready",
     type: "webview",
-    target: url.trim(),
+    url: cleanUrl,
     isCustom: true,
   };
 
-  const existing = JSON.parse(localStorage.getItem("hub_custom_games_v1") || "[]");
-  const updated = [newGame, ...existing];
-  localStorage.setItem("hub_custom_games_v1", JSON.stringify(updated));
-  return { ok: true, game: newGame };
+  localStorage.setItem(STORAGE_KEYS.customGames, JSON.stringify([item, ...custom]));
+  return { ok: true, item };
+}
+
+function resetPointsOnly() {
+  localStorage.setItem(STORAGE_KEYS.points, JSON.stringify({ score: 0, best: 0 }));
 }
