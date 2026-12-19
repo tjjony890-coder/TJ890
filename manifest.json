@@ -1,34 +1,20 @@
 {
-  "games": [
+  "name": "TJ890 — গেম হাব",
+  "short_name": "TJ890",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "icons": [
     {
-      "id": "speed-tap",
-      "title": "স্পিড ট্যাপ",
-      "category": "tap",
-      "badge": "১০ সেকেন্ড",
-      "status": "ready",
-      "type": "internal",
-      "target": "SpeedTapScreen",
-      "isCustom": false
+      "src": "./launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "id": "emoji-spin",
-      "title": "ইমোজি স্পিন",
-      "category": "arcade",
-      "badge": "আসছে",
-      "status": "coming_soon",
-      "type": "internal",
-      "target": "EmojiSpinScreen",
-      "isCustom": false
-    },
-    {
-      "id": "memory-match",
-      "title": "মেমরি ম্যাচ",
-      "category": "arcade",
-      "badge": "আসছে",
-      "status": "coming_soon",
-      "type": "internal",
-      "target": "MemoryMatchScreen",
-      "isCustom": false
+      "src": "./512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
