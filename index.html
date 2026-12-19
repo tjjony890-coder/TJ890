@@ -101,4 +101,38 @@
     </main>
 
     <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" data-
+      <button type="button" class="nav-btn active" data-tab="home">হোম</button>
+      <button type="button" class="nav-btn" data-tab="games">গেমস</button>
+      <button type="button" class="nav-btn" data-tab="promo">অফার</button>
+      <button type="button" class="nav-btn" data-tab="profile">প্রোফাইল</button>
+    </nav>
+  </div>
+
+  <!-- Interactive Game Room Modal -->
+  <div id="gameModal" class="game-modal hidden" role="dialog" aria-modal="true">
+    <div class="game-modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalGameTitle">Game</h3>
+          <small id="modalGameMeta"></small>
+        </div>
+        <button type="button" id="closeGameBtn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="stage-screen" id="stageScreen">
+          <div class="multiplier-readout" id="multiplierReadout">1.00x</div>
+          <p id="gameResultText">রাউন্ড শুরু করতে নিচের বাটনে চাপুন</p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="spinRoundBtn" class="btn-gold">রাউন্ড খেলুন</button>
+          <button type="button" id="backLobbyBtn" class="btn-ghost">লবিতে ফিরুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
