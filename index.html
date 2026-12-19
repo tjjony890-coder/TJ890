@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1f1d" />
+  <meta name="theme-color" content="#071413" />
   <title>TJ890</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Login / Loading Screen (দ্বিতীয় ছবি ব্যাকগ্রাউন্ড হিসেবে) -->
+  <!-- Login / Loading Screen -->
   <section id="loginScreen" class="login-screen" aria-label="TJ890 Login">
     <div class="login-overlay"></div>
     <div class="login-card">
@@ -20,39 +20,103 @@
       <div class="spinner" id="loadingSpinner"></div>
 
       <form id="loginForm" class="login-form hidden">
-        <input type="text" id="usernameInput" placeholder="ইউজারনেম" required />
+        <input type="text" id="usernameInput" placeholder="ইউজারনেম / মোবাইল নম্বর" required />
         <input type="password" id="passwordInput" placeholder="পাসওয়ার্ড" required />
-        <button type="submit" class="btn-primary">লগিন</button>
+        <button type="submit" class="btn-primary">লগিন করুন</button>
       </form>
     </div>
   </section>
 
   <!-- Main App Shell -->
   <div id="appShell" class="app-shell hidden">
+    <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand-left">
         <img src="assets/logo.png" alt="TJ890" class="mini-logo" />
         <span class="brand-name">TJ890</span>
       </div>
-      <div class="wallet-box">
-        <span>ব্যালেন্স:</span>
-        <strong id="balanceValue">1,000</strong>
+      <div class="top-actions">
+        <div class="wallet-box">
+          <span class="wallet-symbol">৳</span>
+          <strong id="balanceValue">1,000.00</strong>
+        </div>
+        <button type="button" class="deposit-btn" id="depositBtn">+ Deposit</button>
       </div>
     </header>
 
+    <!-- Notice Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-text">
+        ★ TJ890-এ স্বাগতম! দৈনিক বোনাস ও বিশেষ অফার পেতে এখনই যোগ দিন ★
+      </div>
+    </div>
+
     <main class="content">
-      <section class="banner">
-        <h2>TJ890 Hub</h2>
-        <p id="statusMessage">অ্যাপ প্রস্তুত আছে।</p>
+      <!-- Status / Welcome Notice -->
+      <div class="status-strip" id="statusMessage">অ্যাপ প্রস্তুত আছে।</div>
+
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-badge">TJ890 EXCLUSIVE</div>
+        <h2>WELCOME BONUS</h2>
+        <div class="hero-percent">200%</div>
+        <div class="hero-sub">৳ 20,000 FREE BONUS</div>
       </section>
 
+      <!-- Category Scroll Bar -->
+      <section class="category-bar" id="categoryBar">
+        <button type="button" class="cat-item active" data-cat="all">
+          <span class="cat-icon">🔥</span>
+          <span>ALL</span>
+        </button>
+        <button type="button" class="cat-item" data-cat="slots">
+          <span class="cat-icon">🎰</span>
+          <span>SLOTS</span>
+        </button>
+        <button type="button" class="cat-item" data-cat="crash">
+          <span class="cat-icon">🚀</span>
+          <span>CRASH</span>
+        </button>
+        <button type="button" class="cat-item" data-cat="live">
+          <span class="cat-icon">🎲</span>
+          <span>LIVE</span>
+        </button>
+        <button type="button" class="cat-item" data-cat="sports">
+          <span class="cat-icon">🏏</span>
+          <span>SPORTS</span>
+        </button>
+        <button type="button" class="cat-item" data-cat="fishing">
+          <span class="cat-icon">🦈</span>
+          <span>FISHING</span>
+        </button>
+      </section>
+
+      <!-- Mega Jackpot Strip -->
+      <section class="jackpot-box">
+        <div class="jackpot-label">
+          <strong>TJ890</strong>
+          <span>MEGA JACKPOT</span>
+        </div>
+        <div class="jackpot-amount" id="jackpotAmount">৳ 48,291,530.00</div>
+      </section>
+
+      <!-- Section Heading -->
+      <div class="section-head">
+        <h3>🔥 জনপ্রিয় গেমস</h3>
+        <span id="gameCount">6 টি</span>
+      </div>
+
+      <!-- 2-Column Game Grid -->
       <section id="gameGrid" class="game-grid"></section>
     </main>
 
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="home">হোম</button>
-      <button class="nav-btn" data-tab="games">গেমস</button>
-      <button class="nav-btn" data-tab="profile">প্রোফাইল</button>
+      <button type="button" class="nav-btn active" data-tab="home">হোম</button>
+      <button type="button" class="nav-btn" data-tab="sports">স্পোর্টস</button>
+      <button type="button" class="nav-btn" data-tab="live">লাইভ</button>
+      <button type="button" class="nav-btn" data-tab="promo">প্রমোশন</button>
+      <button type="button" class="nav-btn" data-tab="profile">প্রোফাইল</button>
     </nav>
   </div>
 
